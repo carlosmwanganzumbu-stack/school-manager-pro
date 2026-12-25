@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152e">
+    <meta name="description" content="SCHOOL MANAGER PRO - Gestion scolaire intelligente">
+
+    <title>Connexion | SCHOOL MANAGER PRO</title>
+
+    <!-- Icônes de l'application -->
+    <link rel="icon" type="image/png" href="assets/app-icons/icon-192.png?v=3">
+    <link rel="apple-touch-icon" href="assets/app-icons/icon-192.png">
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Feuilles de style -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages/login.css">
+</head>
+
+<body>
+
+    <main class="login-layout">
+
+        <section class="brand-panel">
+            <div class="brand-content">
+
+                <div class="brand-logo">
+                    <img src="assets/app-icons/icon-512.png" alt="SCHOOL MANAGER PRO">
+                </div>
+
+                <p class="brand-label">THE SMART SCHOOL MANAGEMENT SYSTEM</p>
+
+                <h1>Gérez votre établissement avec intelligence.</h1>
+
+                <p class="brand-description">
+                    Une plateforme moderne pour la gestion des élèves,
+                    des paiements, des caisses et des finances scolaires.
+                </p>
+
+                <div class="brand-footer">
+                    SCHOOL MANAGER PRO
+                    <span>BUILDING BETTER SCHOOLS</span>
+                </div>
+
+            </div>
+
+            <div class="decor decor-one"></div>
+            <div class="decor decor-two"></div>
+        </section>
+
+        <section class="form-panel">
+            <div class="login-container">
+
+                <div class="mobile-brand">
+                    <div class="brand-logo">
+                        <img src="assets/app-icons/icon-512.png" alt="SCHOOL MANAGER PRO">
+                    </div>
+                    <span>SCHOOL MANAGER PRO</span>
+                </div>
+
+                <div class="welcome">
+                    <span class="welcome-tag">ESPACE SÉCURISÉ</span>
+                    <h2>Bienvenue !</h2>
+                    <p>Connectez-vous pour accéder à votre espace de travail.</p>
+                </div>
+
+                <form id="loginForm" method="post">
+
+                    <div class="form-group">
+                        <label for="email">Adresse e-mail</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="exemple@ecole.com"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+
+                        <div class="password-heading">
+                            <label for="password">Mot de passe</label>
+
+                            <button
+                                type="button"
+                                id="forgotPassword"
+                                class="forgot-link">
+                                Mot de passe oublié ?
+                            </button>
+                        </div>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Votre mot de passe"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                                aria-label="Afficher le mot de passe">
+                                Afficher
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div
+                        id="loginMessage"
+                        class="message"
+                        role="alert"
+                        aria-live="polite">
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="loginButton"
+                        class="login-button">
+
+                        <span id="loginButtonText">Se connecter</span>
+                        <span class="button-arrow">→</span>
+
+                    </button>
+
+                </form>
+
+                <div class="security-note">
+                    <span class="security-icon">◆</span>
+                    Votre connexion est protégée.
+                </div>
+
+                <footer class="form-footer">
+                    © 2026 SCHOOL MANAGER PRO. Tous droits réservés.
+                </footer>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        window.addEventListener('error', function(event) {
+            const message = document.getElementById('loginMessage');
+
+            if (message) {
+                message.textContent =
+                    'ERREUR JAVASCRIPT : ' + event.message;
+                message.className = 'message error';
+            }
+        });
+
+        window.addEventListener('unhandledrejection', function(event) {
+            const message = document.getElementById('loginMessage');
+
+            if (message) {
+                message.textContent =
+                    'ERREUR MODULE : ' + event.reason;
+                message.className = 'message error';
+            }
+        });
+    </script>
+
+    <script type="module" src="js/pages/login-page.js"></script>
+
+    <!-- Enregistrement PWA -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(() => console.log(
+                        'SCHOOL MANAGER PRO : application prête'
+                    ))
+                    .catch((error) => console.error(
+                        'Erreur Service Worker :', error
+                    ));
+            });
+        }
+    </script>
+
+</body>
+</html>

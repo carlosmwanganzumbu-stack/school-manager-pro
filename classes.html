@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152E">
+
+    <title>Gestion des classes | SCHOOL MANAGER PRO</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages/classes.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button
+                type="button"
+                class="menu-button"
+                id="menuBtn"
+                aria-label="Ouvrir le menu"
+            >☰</button>
+
+            <div class="page-heading">
+                <h1>Gestion des classes</h1>
+                <p>Organisez les classes de votre établissement.</p>
+            </div>
+        </header>
+
+        <section class="classes-content">
+
+            <!-- STATISTIQUES -->
+
+            <div class="classes-statistics">
+
+                <div class="stat-card">
+                    <span class="stat-icon">🏫</span>
+                    <div>
+                        <p>Total des classes</p>
+                        <h2 id="totalClasses">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">✅</span>
+                    <div>
+                        <p>Classes actives</p>
+                        <h2 id="activeClasses">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FORMULAIRE -->
+
+            <section class="content-card" id="classFormCard">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Nouvelle classe</h2>
+                        <p>Enregistrez une classe dans votre établissement.</p>
+                    </div>
+                </div>
+
+                <form id="classForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="className">Nom de la classe</label>
+                            <input
+                                type="text"
+                                id="className"
+                                placeholder="Exemple : 1ère A"
+                                maxlength="80"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="classCode">Code de la classe</label>
+                            <input
+                                type="text"
+                                id="classCode"
+                                placeholder="Exemple : 1A"
+                                maxlength="30"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="classLevel">Niveau</label>
+                            <select id="classLevel" required>
+                                <option value="">Choisir un niveau</option>
+                                <option value="1ère année">1ère année</option>
+                                <option value="2ème année">2ème année</option>
+                                <option value="3ème année">3ème année</option>
+                                <option value="4ème année">4ème année</option>
+                                <option value="5ème année">5ème année</option>
+                                <option value="6ème année">6ème année</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="classSection">Section / Option</label>
+                            <input
+                                type="text"
+                                id="classSection"
+                                placeholder="Exemple : Scientifique"
+                                maxlength="80"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="classCapacity">Capacité d'accueil</label>
+                            <input
+                                type="number"
+                                id="classCapacity"
+                                placeholder="Exemple : 50"
+                                min="1"
+                                max="500"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button
+                            type="reset"
+                            class="btn-secondary"
+                            id="resetClassBtn"
+                        >Réinitialiser</button>
+
+                        <button
+                            type="submit"
+                            class="btn-primary"
+                            id="saveClassBtn"
+                        >Enregistrer la classe</button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- LISTE DES CLASSES -->
+
+            <section class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Liste des classes</h2>
+                        <p>Consultez et gérez les classes enregistrées.</p>
+                    </div>
+                </div>
+
+                <div class="classes-toolbar">
+
+                    <input
+                        type="search"
+                        id="classSearch"
+                        placeholder="Rechercher une classe..."
+                    >
+
+                    <select id="classStatusFilter">
+                        <option value="all">Tous les statuts</option>
+                        <option value="active">Actives</option>
+                        <option value="inactive">Inactives</option>
+                    </select>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Classe</th>
+                                <th>Niveau</th>
+                                <th>Section / Option</th>
+                                <th>Capacité</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="classesTableBody">
+                            <tr>
+                                <td colspan="7">
+                                    Chargement des classes...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <div id="toastContainer" class="toast-container"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script type="module">
+    import('./js/pages/classes-page.js')
+        .then(() => console.log('Module classes chargé.'))
+        .catch(error => {
+            console.error(error);
+
+            const message = document.createElement('div');
+            message.style.cssText =
+                'background:#b42318;color:white;padding:20px;margin:15px;border-radius:10px;';
+
+            message.textContent = 'ERREUR JAVASCRIPT : ' + error.message;
+            document.body.prepend(message);
+        });
+</script>
+
+</body>
+</html>

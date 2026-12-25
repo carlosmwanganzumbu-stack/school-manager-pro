@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152E">
+
+    <title>Gestion de la caisse | SCHOOL MANAGER PRO</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages/finance.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="sidebar"></aside>
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuBtn" class="menu-button" type="button">
+                        ☰
+                    </button>
+
+                    <div>
+                        <h1>Gestion de la caisse</h1>
+                        <p>Ouverture, suivi et clôture des sessions</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-content">
+
+                <!-- INTRODUCTION -->
+                <section class="content-card">
+                    <div>
+                        <h2>Ma caisse</h2>
+                        <p>
+                            Gérez vos opérations quotidiennes en USD et en CDF.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- STATISTIQUES -->
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-card-content">
+                            <span>Statut de la caisse</span>
+                            <h3 id="cashStatus">Fermée</h3>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-card-content">
+                            <span>Encaissements du jour</span>
+                            <h3 id="todayPayments">0</h3>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-card-content">
+                            <span>Total encaissé USD</span>
+                            <h3 id="todayAmountUSD">0,00 $</h3>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-card-content">
+                            <span>Total encaissé CDF</span>
+                            <h3 id="todayAmountCDF">0 FC</h3>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- MESSAGE SANS SESSION -->
+                <section id="noSessionCard" class="content-card">
+                    <div class="section-header">
+                        <div>
+                            <h2>Aucune session ouverte</h2>
+                            <p>
+                                Vous devez ouvrir votre caisse avant de commencer
+                                les encaissements.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="empty-state">
+                        <h3>Prêt à commencer ?</h3>
+                        <p>
+                            Ouvrez votre session en indiquant votre fonds de départ.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- OUVERTURE DE CAISSE -->
+                <section id="openSessionCard" class="content-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Ouverture de la caisse</h2>
+                            <p>Déclarez les fonds disponibles au début de la journée.</p>
+                        </div>
+                    </div>
+
+                    <form id="openSessionForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="openingFloatUSD">
+                                    Fonds initial en USD
+                                </label>
+                                <input
+                                    type="number"
+                                    id="openingFloatUSD"
+                                    min="0"
+                                    step="0.01"
+                                    value="0"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="openingFloatCDF">
+                                    Fonds initial en CDF
+                                </label>
+                                <input
+                                    type="number"
+                                    id="openingFloatCDF"
+                                    min="0"
+                                    step="1"
+                                    value="0"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="openingNotes">
+                                Observation (facultatif)
+                            </label>
+                            <textarea
+                                id="openingNotes"
+                                rows="3"
+                                placeholder="Ajouter une observation..."
+                            ></textarea>
+                        </div>
+
+                        <button
+                            type="submit"
+                            id="openSessionBtn"
+                            class="btn btn-primary"
+                        >
+                            Ouvrir ma caisse
+                        </button>
+
+                    </form>
+                </section>
+
+                <!-- SESSION ACTIVE -->
+                <section id="activeSessionCard" class="content-card" hidden>
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Session de caisse active</h2>
+                            <p>Suivez votre situation financière actuelle.</p>
+                        </div>
+
+                        <span id="sessionStatusBadge" class="status-badge">
+                            Ouverte
+                        </span>
+                    </div>
+
+                    <div class="session-information">
+                        <div>
+                            <span>Ouverture</span>
+                            <strong id="sessionOpenedAt">—</strong>
+                        </div>
+
+                        <div>
+                            <span>Caissier</span>
+                            <strong id="sessionCashier">—</strong>
+                        </div>
+                    </div>
+
+                    <h3>Situation en USD</h3>
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <span>Fonds initial</span>
+                            <h3 id="sessionOpeningUSD">0,00 $</h3>
+                        </article>
+
+                        <article class="stat-card">
+                            <span>Encaissements nets</span>
+                            <h3 id="sessionReceivedUSD">0,00 $</h3>
+                        </article>
+
+                        <article class="stat-card">
+                            <span>Solde théorique</span>
+                            <h3 id="sessionBalanceUSD">0,00 $</h3>
+                        </article>
+
+                    </div>
+
+                    <h3>Situation en CDF</h3>
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <span>Fonds initial</span>
+                            <h3 id="sessionOpeningCDF">0 FC</h3>
+                        </article>
+
+                        <article class="stat-card">
+                            <span>Encaissements nets</span>
+                            <h3 id="sessionReceivedCDF">0 FC</h3>
+                        </article>
+
+                        <article class="stat-card">
+                            <span>Solde théorique</span>
+                            <h3 id="sessionBalanceCDF">0 FC</h3>
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <!-- CLÔTURE DE CAISSE -->
+                <section id="closeSessionCard" class="content-card" hidden>
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Clôture de la caisse</h2>
+                            <p>
+                                Comptez les fonds réellement présents avant
+                                de soumettre votre rapport.
+                            </p>
+                        </div>
+                    </div>
+
+                    <form id="closeSessionForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="closingAmountUSD">
+                                    Montant réellement présent en USD
+                                </label>
+                                <input
+                                    type="number"
+                                    id="closingAmountUSD"
+                                    min="0"
+                                    step="0.01"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="closingAmountCDF">
+                                    Montant réellement présent en CDF
+                                </label>
+                                <input
+                                    type="number"
+                                    id="closingAmountCDF"
+                                    min="0"
+                                    step="1"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="closingNotes">
+                                Notes de clôture
+                            </label>
+                            <textarea
+                                id="closingNotes"
+                                rows="3"
+                                placeholder="Expliquer une différence éventuelle..."
+                            ></textarea>
+                        </div>
+
+                        <button
+                            type="submit"
+                            id="closeSessionBtn"
+                            class="btn btn-primary"
+                        >
+                            Clôturer et soumettre le rapport
+                        </button>
+
+                    </form>
+
+                </section>
+
+                <!-- MOUVEMENTS DE CAISSE -->
+                <section class="content-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Opérations de caisse</h2>
+                            <p>
+                                Consultez les mouvements enregistrés pendant
+                                votre session.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type d'opération</th>
+                                    <th>Description</th>
+                                    <th>Montant</th>
+                                    <th>Monnaie</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="cashMovementsTableBody">
+                                <tr>
+                                    <td colspan="5">
+                                        Aucune opération pour le moment.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+                <!-- HISTORIQUE DES SESSIONS -->
+                <section class="content-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Historique des sessions</h2>
+                            <p>Retrouvez vos anciennes ouvertures et clôtures.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date d'ouverture</th>
+                                    <th>Date de clôture</th>
+                                    <th>Fonds initial</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="cashSessionsTableBody">
+                                <tr>
+                                    <td colspan="4">
+                                        Aucun historique disponible.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- SCRIPT -->
+    <script type="module" src="js/pages/cash-page.js"></script>
+
+</body>
+</html>

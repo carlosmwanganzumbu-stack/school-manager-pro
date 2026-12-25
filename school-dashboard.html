@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152E">
+
+    <title>Tableau de bord scolaire | SCHOOL MANAGER PRO</title>
+
+    <!-- CSS GLOBAL -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- CSS DU TABLEAU DE BORD SCOLAIRE -->
+    <link rel="stylesheet" href="css/pages/school-dashboard.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- MENU LATÉRAL -->
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <div class="main-content">
+
+            <!-- BARRE SUPÉRIEURE -->
+            <header class="topbar">
+
+                <button
+                    class="menu-button"
+                    id="menuBtn"
+                    type="button"
+                    aria-label="Ouvrir le menu"
+                >
+                    ☰
+                </button>
+
+                <div>
+                    <strong>SCHOOL MANAGER PRO</strong>
+                </div>
+
+            </header>
+
+            <!-- CONTENU -->
+            <main class="page-content">
+
+                <!-- BIENVENUE -->
+                <section class="school-welcome">
+
+                    <h1>Tableau de bord scolaire</h1>
+
+                    <p id="welcomeMessage">
+                        Chargement de votre espace...
+                    </p>
+
+                </section>
+
+                <!-- INFORMATIONS -->
+                <section class="school-stat-grid">
+
+                    <article class="school-stat">
+                        <span>Établissement</span>
+                        <strong id="schoolName">—</strong>
+                    </article>
+
+                    <article class="school-stat">
+                        <span>Votre fonction</span>
+                        <strong id="userRole">—</strong>
+                    </article>
+
+                    <article class="school-stat">
+                        <span>Année scolaire</span>
+                        <strong id="schoolYear">—</strong>
+                    </article>
+
+                    <article class="school-stat">
+                        <span>État du compte</span>
+                        <strong id="accountStatus">—</strong>
+                    </article>
+
+                </section>
+
+                <!-- ACCÈS RAPIDES -->
+                <section class="school-info">
+
+                    <h2>Accès rapides</h2>
+
+                    <div class="school-shortcuts">
+
+                        <a href="students.html" class="school-shortcut">
+                            <span>👨‍🎓</span>
+                            Gestion des élèves
+                        </a>
+
+                        <a href="school-years.html" class="school-shortcut">
+                            <span>📅</span>
+                            Années scolaires
+                        </a>
+
+                        <a href="classes.html" class="school-shortcut">
+                            <span>🏫</span>
+                            Gestion des classes
+                        </a>
+
+                        <a href="fees.html" class="school-shortcut">
+                            <span>💰</span>
+                            Tarifs scolaires
+                        </a>
+
+                        <a href="payments.html" class="school-shortcut">
+                            <span>💳</span>
+                            Paiements
+                        </a>
+
+                        <a href="cash.html" class="school-shortcut">
+                            <span>▣</span>
+                            Gestion de la caisse
+                        </a>
+
+                        <a href="reports.html" class="school-shortcut">
+                            <span>📊</span>
+                            Rapports financiers
+                        </a>
+
+                        <a href="users.html" class="school-shortcut">
+                            <span>👥</span>
+                            Utilisateurs
+                        </a>
+
+                    </div>
+
+                    <p
+                        id="schoolMessage"
+                        class="school-message"
+                        role="alert"
+                    ></p>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- FOND DU MENU MOBILE -->
+    <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+    ></div>
+
+    <!-- JAVASCRIPT -->
+    <script
+        type="module"
+        src="js/pages/school-dashboard-page.js"
+    ></script>
+
+</body>
+</html>

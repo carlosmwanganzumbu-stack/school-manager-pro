@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#07152E">
+
+    <title>Années scolaires | SCHOOL MANAGER PRO</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages/school-years.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- MENU LATÉRAL -->
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <button
+                    type="button"
+                    class="menu-button"
+                    id="menuBtn"
+                    aria-label="Ouvrir le menu"
+                >
+                    ☰
+                </button>
+
+                <div class="page-heading">
+                    <h1>Années scolaires</h1>
+                    <p>Gestion des périodes scolaires de votre établissement</p>
+                </div>
+
+            </header>
+
+            <section class="school-years-content">
+
+                <!-- STATISTIQUES -->
+                <div class="years-statistics">
+
+                    <div class="stat-card">
+                        <span class="stat-icon">📚</span>
+                        <div>
+                            <p>Total des années</p>
+                            <h2 id="totalYears">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <span class="stat-icon">✅</span>
+                        <div>
+                            <p>Année active</p>
+                            <h2 id="activeYear">Aucune</h2>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- FORMULAIRE -->
+                <section class="content-card" id="yearFormCard">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Nouvelle année scolaire</h2>
+                            <p>Enregistrez une nouvelle période scolaire.</p>
+                        </div>
+                    </div>
+
+                    <form id="schoolYearForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="yearLabel">
+                                    Nom de l'année scolaire
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="yearLabel"
+                                    placeholder="Exemple : 2026-2027"
+                                    maxlength="30"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="yearStart">
+                                    Date de début
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="yearStart"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="yearEnd">
+                                    Date de fin
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="yearEnd"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button
+                                type="reset"
+                                class="btn-secondary"
+                                id="resetYearBtn"
+                            >
+                                Réinitialiser
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="btn-primary"
+                                id="saveYearBtn"
+                            >
+                                Enregistrer l'année
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- LISTE DES ANNÉES -->
+                <section class="content-card years-list-card">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Historique scolaire</h2>
+                            <p>Consultez les années de votre établissement.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-toolbar">
+
+                        <input
+                            type="search"
+                            id="yearSearch"
+                            placeholder="Rechercher une année..."
+                        >
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Année scolaire</th>
+                                    <th>Date de début</th>
+                                    <th>Date de fin</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="schoolYearsTableBody">
+
+                                <tr>
+                                    <td colspan="5">
+                                        Chargement des années scolaires...
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <div id="toastContainer" class="toast-container"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script type="module">
+
+        import('./js/pages/school-years-page.js')
+            .then(() => {
+                console.log('Module années scolaires chargé.');
+            })
+            .catch(error => {
+
+                console.error(error);
+
+                const message = document.createElement('div');
+
+                message.style.cssText = `
+                    background:#b42318;
+                    color:white;
+                    padding:20px;
+                    margin:15px;
+                    border-radius:10px;
+                    font-size:15px;
+                `;
+
+                message.textContent =
+                    'ERREUR JAVASCRIPT : ' + error.message;
+
+                document.body.prepend(message);
+
+            });
+
+    </script>
+
+</body>
+</html>

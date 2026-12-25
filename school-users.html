@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152E">
+
+    <title>Utilisateurs de l'école | SCHOOL MANAGER PRO</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages/school-users.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside id="sidebar" class="sidebar"></aside>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="menuBtn" class="menu-button" type="button">
+                    ☰
+                </button>
+
+                <div>
+                    <h1>Gestion des utilisateurs</h1>
+                    <p>Administration des membres de votre établissement</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-content">
+
+            <!-- INTRODUCTION -->
+            <section class="content-card">
+                <h2>Équipe de l'établissement</h2>
+                <p>
+                    Créez et gérez les comptes des secrétaires et des caissiers
+                    de votre école.
+                </p>
+            </section>
+
+            <!-- STATISTIQUES -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <span>Total des utilisateurs</span>
+                    <h3 id="totalUsers">0</h3>
+                </article>
+
+                <article class="stat-card">
+                    <span>Administrateurs</span>
+                    <h3 id="adminUsers">0</h3>
+                </article>
+
+                <article class="stat-card">
+                    <span>Secrétaires</span>
+                    <h3 id="secretaryUsers">0</h3>
+                </article>
+
+                <article class="stat-card">
+                    <span>Caissiers</span>
+                    <h3 id="cashierUsers">0</h3>
+                </article>
+
+            </section>
+
+            <!-- CREATION UTILISATEUR -->
+            <section class="content-card">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Créer un utilisateur</h2>
+                        <p>
+                            Ajoutez un secrétaire ou un caissier à votre école.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="schoolUserForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="userFullName">Nom complet</label>
+                            <input
+                                type="text"
+                                id="userFullName"
+                                placeholder="Ex. Jean Dupont"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userEmail">Adresse e-mail</label>
+                            <input
+                                type="email"
+                                id="userEmail"
+                                placeholder="exemple@email.com"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userPassword">Mot de passe provisoire</label>
+                            <input
+                                type="password"
+                                id="userPassword"
+                                minlength="8"
+                                placeholder="Minimum 8 caractères"
+                                autocomplete="new-password"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userRole">Rôle de l'utilisateur</label>
+                            <select id="userRole" required>
+                                <option value="">Choisir un rôle</option>
+                                <option value="secretary">Secrétaire</option>
+                                <option value="cashier">Caissier</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userPhone">Téléphone (facultatif)</label>
+                        <input
+                            type="tel"
+                            id="userPhone"
+                            placeholder="Numéro de téléphone"
+                        >
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="createSchoolUserBtn"
+                        class="btn btn-primary"
+                    >
+                        Créer le compte
+                    </button>
+
+                    <button
+                        type="reset"
+                        id="resetSchoolUserBtn"
+                        class="btn btn-secondary"
+                    >
+                        Réinitialiser
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- LISTE UTILISATEURS -->
+            <section class="content-card">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Utilisateurs de mon établissement</h2>
+                        <p>Consultez les membres de votre équipe.</p>
+                    </div>
+                </div>
+
+                <div class="users-toolbar">
+                    <input
+                        type="search"
+                        id="userSearch"
+                        placeholder="Rechercher un utilisateur..."
+                    >
+
+                    <select id="userRoleFilter">
+                        <option value="">Tous les rôles</option>
+                        <option value="school_admin">Administrateur</option>
+                        <option value="secretary">Secrétaire</option>
+                        <option value="cashier">Caissier</option>
+                    </select>
+
+                    <select id="userStatusFilter">
+                        <option value="">Tous les statuts</option>
+                        <option value="active">Actifs</option>
+                        <option value="suspended">Suspendus</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Utilisateur</th>
+                                <th>Rôle</th>
+                                <th>Statut</th>
+                                <th>Date de création</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="schoolUsersTableBody">
+                            <tr>
+                                <td colspan="4">
+                                    Chargement des utilisateurs...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<script type="module" src="js/pages/school-users-page.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152E">
+
+    <title>Paramètres | SCHOOL MANAGER PRO</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .settings-page {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .settings-heading {
+            margin-bottom: 28px;
+        }
+
+        .settings-heading h1 {
+            color: #07152E;
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .settings-heading p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .settings-card {
+            background: #fff;
+            border: 1px solid #e7edf5;
+            border-radius: 16px;
+            padding: 23px;
+            box-shadow: 0 5px 18px rgba(7, 21, 46, .05);
+        }
+
+        .settings-card.full {
+            grid-column: 1 / -1;
+        }
+
+        .settings-card-header {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 22px;
+        }
+
+        .settings-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eaf2ff;
+            color: #0878F9;
+            border-radius: 12px;
+            font-size: 21px;
+        }
+
+        .settings-card h2 {
+            color: #07152E;
+            font-size: 17px;
+            margin: 0;
+        }
+
+        .settings-card-header p {
+            color: #8793a5;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .settings-field {
+            margin-bottom: 17px;
+        }
+
+        .settings-field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #344054;
+            margin-bottom: 8px;
+        }
+
+        .settings-field input,
+        .settings-field select {
+            width: 100%;
+            min-height: 45px;
+            padding: 11px 13px;
+            border: 1px solid #dce3ed;
+            border-radius: 9px;
+            background: #fff;
+            color: #07152E;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .settings-field input:focus,
+        .settings-field select:focus {
+            outline: none;
+            border-color: #0878F9;
+            box-shadow: 0 0 0 3px rgba(8, 120, 249, .10);
+        }
+
+        .settings-field input:disabled,
+        .settings-field select:disabled {
+            background: #f1f4f8;
+            color: #667085;
+            cursor: not-allowed;
+        }
+
+        .settings-btn {
+            width: 100%;
+            min-height: 45px;
+            border: none;
+            border-radius: 9px;
+            background: #0878F9;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .settings-btn:hover {
+            background: #0666d4;
+        }
+
+        .settings-info {
+            background: #f3f7fd;
+            border-left: 4px solid #0878F9;
+            border-radius: 8px;
+            padding: 14px;
+            color: #475467;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .settings-status {
+            background: #f8fafc;
+            border: 1px solid #e7edf5;
+            border-radius: 10px;
+            padding: 15px;
+            color: #475467;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .settings-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #e8f2ff;
+            color: #0878F9;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 700px) {
+            .settings-page {
+                padding: 16px;
+            }
+
+            .settings-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .settings-card.full {
+                grid-column: auto;
+            }
+
+            .settings-card {
+                padding: 18px;
+            }
+
+            .settings-heading h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="app"></div>
+<aside id="sidebar" class="sidebar"></aside>
+
+    <main class="page-content settings-page">
+
+        <header class="settings-heading">
+            <h1>Paramètres</h1>
+            <p>Gérez la configuration de votre établissement.</p>
+            <span class="settings-badge">SCHOOL MANAGER PRO</span>
+        </header>
+
+        <div class="settings-grid">
+
+            <!-- IDENTITÉ DE L'ÉCOLE -->
+
+            <section class="settings-card">
+                <div class="settings-card-header">
+                    <div class="settings-icon">🏫</div>
+                    <div>
+                        <h2>Établissement</h2>
+                        <p>Informations générales de l'école</p>
+                    </div>
+                </div>
+
+                <form id="schoolSettingsForm">
+
+                    <div class="settings-field">
+                        <label for="schoolName">Nom de l'établissement</label>
+                        <input type="text" id="schoolName" required>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="schoolCode">Code établissement</label>
+                        <input type="text" id="schoolCode" readonly>
+                    </div>
+
+                    <div class="settings-field">
+                        <label for="schoolTimezone">Fuseau horaire</label>
+                        <select id="schoolTimezone">
+                            <option value="Africa/Kinshasa">
+                                Africa/Kinshasa
+                            </option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="settings-btn">
+                        Enregistrer les modifications
+                    </button>
+
+                </form>
+            </section>
+
+            <!-- FINANCES -->
+
+            <section class="settings-card">
+                <div class="settings-card-header">
+                    <div class="settings-icon">💰</div>
+                    <div>
+                        <h2>Configuration financière</h2>
+                        <p>Devises et taux de conversion</p>
+                    </div>
+                </div>
+
+                <div class="settings-field">
+                    <label for="defaultCurrency">Devise principale</label>
+                    <select id="defaultCurrency">
+                        <option value="USD">Dollar américain (USD)</option>
+                        <option value="CDF">Franc congolais (CDF)</option>
+                    </select>
+                </div>
+
+                <div class="settings-field">
+                    <label for="exchangeRate">Taux USD → CDF</label>
+                    <input
+                        type="number"
+                        id="exchangeRate"
+                        min="0"
+                        step="0.01"
+                        placeholder="Exemple : 2800"
+                    >
+                </div>
+
+                <div class="settings-info">
+                    Le taux enregistré sera utilisé comme référence
+                    pour les conversions financières.
+                </div>
+
+                <button
+                    type="button"
+                    id="saveFinancialSettings"
+                    class="settings-btn"
+                    style="margin-top: 17px;"
+                >
+                    Enregistrer le taux
+                </button>
+            </section>
+
+            <!-- ANNÉE SCOLAIRE -->
+
+            <section class="settings-card">
+                <div class="settings-card-header">
+                    <div class="settings-icon">📅</div>
+                    <div>
+                        <h2>Année scolaire</h2>
+                        <p>Année académique de fonctionnement</p>
+                    </div>
+                </div>
+
+                <div class="settings-field">
+                    <label for="activeSchoolYear">
+                        Année scolaire active
+                    </label>
+                    <select id="activeSchoolYear">
+                        <option value="">Chargement...</option>
+                    </select>
+                </div>
+
+                <div class="settings-info">
+                    L'année active est affichée ici en lecture seule
+                    pour éviter toute modification accidentelle.
+                </div>
+            </section>
+
+            <!-- ÉTAT DU SYSTÈME -->
+
+            <section class="settings-card">
+                <div class="settings-card-header">
+                    <div class="settings-icon">⚙️</div>
+                    <div>
+                        <h2>État du système</h2>
+                        <p>Informations sur la configuration</p>
+                    </div>
+                </div>
+
+                <div class="settings-status" id="settingsStatus">
+                    Chargement des paramètres...
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script type="module" src="js/pages/settings-page.js"></script>
+
+</body>
+</html>

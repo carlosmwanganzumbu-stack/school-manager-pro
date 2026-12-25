@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152E">
+    <title>Élèves | SCHOOL MANAGER PRO</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages/students.css">
+</head>
+
+<body>
+<div class="app-container">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <h2>SCHOOL MANAGER</h2>
+            <span>PRO</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Tableau de bord</a>
+            <a href="schools.html">Établissements</a>
+            <a href="students.html" class="active">Élèves</a>
+            <a href="school-years.html">Années scolaires</a>
+            <a href="classes.html">Classes</a>
+            <a href="fees.html">Frais scolaires</a>
+            <a href="payments.html">Paiements</a>
+            <a href="cash.html">Caisses</a>
+            <a href="reports.html">Rapports</a>
+            <a href="users.html">Utilisateurs</a>
+            <a href="audit.html">Journal d'activité</a>
+            <a href="sync.html">Synchronisation</a>
+            <a href="settings.html">Paramètres</a>
+        </nav>
+
+        <button id="logoutBtn" class="logout-btn">
+            Déconnexion
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuToggle" class="menu-toggle">☰</button>
+            <div>
+                <h1>Gestion des élèves</h1>
+                <p>Enregistrement et suivi des élèves</p>
+            </div>
+        </header>
+
+        <section class="students-statistics">
+            <article class="stat-card">
+                <span>Total des élèves</span>
+                <strong id="totalStudents">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Élèves actifs</span>
+                <strong id="activeStudents">0</strong>
+            </article>
+        </section>
+
+        <section class="content-card">
+            <div class="section-heading">
+                <div>
+                    <h2>Enregistrer un élève</h2>
+                    <p>Créer un dossier permanent pour un nouvel élève.</p>
+                </div>
+            </div>
+
+            <form id="studentForm">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="studentName">Nom</label>
+                        <input type="text" id="studentName"
+                               placeholder="Nom de famille" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentFirstName">Postnom et prénom</label>
+                        <input type="text" id="studentFirstName"
+                               placeholder="Postnom et prénom" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentGender">Sexe</label>
+                        <select id="studentGender" required>
+                            <option value="">Choisir</option>
+                            <option value="M">Masculin</option>
+                            <option value="F">Féminin</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentBirthDate">Date de naissance</label>
+                        <input type="date" id="studentBirthDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentBirthPlace">Lieu de naissance</label>
+                        <input type="text" id="studentBirthPlace">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentGuardian">Nom du parent ou tuteur</label>
+                        <input type="text" id="studentGuardian">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentPhone">Téléphone du parent</label>
+                        <input type="tel" id="studentPhone">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentAddress">Adresse</label>
+                        <input type="text" id="studentAddress">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="saveStudentBtn">
+                        Enregistrer l'élève
+                    </button>
+
+                    <button type="reset" id="resetStudentBtn">
+                        Réinitialiser
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="content-card">
+            <div class="section-heading">
+                <div>
+                    <h2>Liste des élèves</h2>
+                    <p>Rechercher et consulter les dossiers.</p>
+                </div>
+            </div>
+
+            <div class="students-filters">
+                <input type="search" id="studentSearch"
+                       placeholder="Rechercher par nom ou matricule...">
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Matricule</th>
+                            <th>Nom complet</th>
+                            <th>Sexe</th>
+                            <th>Statut</th>
+                            <th>Enregistrement</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentsTableBody">
+                        <tr>
+                            <td colspan="5">Chargement des élèves...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<script type="module" src="js/pages/students-page.js"></script>
+</body>
+</html>

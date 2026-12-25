@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152E">
+    <title>Administration | SCHOOL MANAGER PRO</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages/dashboard.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo">SM</div>
+            <div>
+                <strong>SCHOOL MANAGER</strong>
+                <small>PRO ADMINISTRATION</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">ESPACE ADMINISTRATEUR</div>
+
+        <nav class="navigation">
+            <a href="dashboard.html" class="nav-link active">
+                <span>▦</span> Tableau de bord
+            </a>
+            <a href="#schoolsSection" class="nav-link">
+                <span>🏫</span> Établissements
+            </a>
+            <a href="#createSchoolSection" class="nav-link">
+                <span>＋</span> Nouvel établissement
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div class="profile-text">
+                    <strong>Super administrateur</strong>
+                    <small id="adminEmail">Chargement...</small>
+                </div>
+            </div>
+
+            <button class="logout-button" id="logoutBtn">
+                ↪ Déconnexion
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button class="menu-button" id="menuBtn" aria-label="Ouvrir le menu">
+                ☰
+            </button>
+
+            <div>
+                <h1>Tableau de bord</h1>
+                <p>Administration générale de SCHOOL MANAGER PRO</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="online-indicator"></span>
+                <span>Administration</span>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <span class="eyebrow">VUE GÉNÉRALE</span>
+                <h2>Bienvenue dans votre espace d'administration</h2>
+                <p>Gérez les établissements de la plateforme depuis un seul endroit.</p>
+            </div>
+
+            <button class="primary-button" id="refreshBtn">
+                ↻ Actualiser
+            </button>
+        </section>
+
+        <div id="pageMessage" class="page-message" role="status"></div>
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-icon blue">🏫</div>
+                <div>
+                    <p>Total établissements</p>
+                    <h3 id="totalSchools">—</h3>
+                    <small>Enregistrés sur la plateforme</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div>
+                    <p>Établissements actifs</p>
+                    <h3 id="activeSchools">—</h3>
+                    <small>Autorisés à fonctionner</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon orange">Ⅱ</div>
+                <div>
+                    <p>Établissements suspendus</p>
+                    <h3 id="suspendedSchools">—</h3>
+                    <small>Temporairement désactivés</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon purple">▣</div>
+                <div>
+                    <p>Établissements archivés</p>
+                    <h3 id="archivedSchools">—</h3>
+                    <small>Conservés dans la base</small>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="content-card create-card" id="createSchoolSection">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">GESTION DES ÉTABLISSEMENTS</span>
+                    <h2>Créer un établissement</h2>
+                    <p>Enregistrez un nouvel établissement sur la plateforme.</p>
+                </div>
+            </div>
+
+            <form id="createSchoolForm">
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="schoolName">Nom de l'établissement *</label>
+                        <input
+                            type="text"
+                            id="schoolName"
+                            placeholder="Ex : Institut Les Génies"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="schoolCode">Code de l'établissement *</label>
+                        <input
+                            type="text"
+                            id="schoolCode"
+                            placeholder="Ex : ILG-001"
+                            maxlength="30"
+                            required
+                        >
+                        <small>Ce code doit être unique.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="schoolTimezone">Fuseau horaire</label>
+                        <select id="schoolTimezone">
+                            <option value="Africa/Kinshasa">Africa/Kinshasa</option>
+                            <option value="Africa/Lubumbashi">Africa/Lubumbashi</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-button" id="createSchoolBtn">
+                        + Créer l'établissement
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="content-card" id="schoolsSection">
+            <div class="section-heading schools-heading">
+                <div>
+                    <span class="eyebrow">BASE DES ÉTABLISSEMENTS</span>
+                    <h2>Établissements enregistrés</h2>
+                    <p>Consultez et gérez les établissements de la plateforme.</p>
+                </div>
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="schoolSearch"
+                        placeholder="Rechercher..."
+                    >
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ÉTABLISSEMENT</th>
+                            <th>CODE</th>
+                            <th>STATUT</th>
+                            <th>DATE DE CRÉATION</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="schoolsTableBody">
+                        <tr>
+                            <td colspan="5" class="empty-cell">
+                                Chargement des établissements...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span id="schoolCount">Chargement...</span>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            SCHOOL MANAGER PRO · THE SMART SCHOOL MANAGEMENT SYSTEM
+            <span>© 2026</span>
+        </footer>
+
+    </main>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script type="module" src="js/pages/dashboard-page.js"></script>
+
+</body>
+</html>

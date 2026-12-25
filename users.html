@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152E">
+
+    <title>Administrateurs - SCHOOL MANAGER PRO</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages/users.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">SM</div>
+            <div>
+                <h2>SCHOOL MANAGER</h2>
+                <span>PRO · Administration</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <span class="nav-section-title">PRINCIPAL</span>
+
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Tableau de bord
+            </a>
+
+            <a href="dashboard.html" class="nav-link">
+                <span>🏫</span> Établissements
+            </a>
+
+            <a href="users.html" class="nav-link active">
+                <span>👥</span> Administrateurs
+            </a>
+
+            <span class="nav-section-title">GESTION</span>
+
+            <a href="students.html" class="nav-link">
+                <span>🎓</span> Élèves
+            </a>
+
+            <a href="school-years.html" class="nav-link">
+                <span>📅</span> Années scolaires
+            </a>
+
+            <a href="classes.html" class="nav-link">
+                <span>📚</span> Classes
+            </a>
+
+            <a href="fees.html" class="nav-link">
+                <span>💰</span> Frais scolaires
+            </a>
+
+            <a href="payments.html" class="nav-link">
+                <span>💳</span> Paiements
+            </a>
+
+            <a href="reports.html" class="nav-link">
+                <span>📊</span> Rapports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="admin-profile">
+                <div class="profile-avatar">SA</div>
+                <div>
+                    <strong>Super Admin</strong>
+                    <small>Administration générale</small>
+                </div>
+            </div>
+
+            <button type="button" id="logoutBtn" class="logout-btn">
+                ↪ Déconnexion
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button type="button" id="menuToggle" class="menu-toggle">
+                ☰
+            </button>
+
+            <div>
+                <h1>Administrateurs</h1>
+                <p>Gestion des responsables des établissements</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="admin-badge">SUPER ADMIN</span>
+            </div>
+
+        </header>
+
+        <div class="page-content">
+
+            <!-- INTRODUCTION -->
+            <section class="page-intro">
+                <div>
+                    <h2>Gestion des administrateurs</h2>
+                    <p>
+                        Créez et gérez les comptes des administrateurs
+                        de chaque établissement.
+                    </p>
+                </div>
+            </section>
+
+            <!-- STATISTIQUES -->
+            <section class="user-stats">
+
+                <article class="stat-card">
+                    <span>Total administrateurs</span>
+                    <strong id="totalAdmins">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Comptes actifs</span>
+                    <strong id="activeAdmins">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Comptes suspendus</span>
+                    <strong id="suspendedAdmins">0</strong>
+                </article>
+
+            </section>
+
+            <!-- FORMULAIRE -->
+            <section class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Créer un administrateur</h2>
+                        <p>
+                            Associez un nouveau compte à un établissement.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="adminForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label for="schoolId">
+                                Établissement *
+                            </label>
+
+                            <select id="schoolId" name="school_id" required>
+                                <option value="">
+                                    Chargement des établissements...
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adminEmail">
+                                Adresse e-mail *
+                            </label>
+
+                            <input
+                                type="email"
+                                id="adminEmail"
+                                name="email"
+                                placeholder="admin@ecole.cd"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adminPassword">
+                                Mot de passe provisoire *
+                            </label>
+
+                            <input
+                                type="password"
+                                id="adminPassword"
+                                name="password"
+                                placeholder="Minimum 8 caractères"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-info">
+                        <span>ℹ️</span>
+                        <p>
+                            Le compte sera créé avec le rôle
+                            <strong>Administrateur d'établissement</strong>.
+                            Transmettez le mot de passe provisoire
+                            de manière sécurisée.
+                        </p>
+                    </div>
+
+                    <div class="form-actions">
+                        <button
+                            type="reset"
+                            class="btn-secondary"
+                            id="resetFormBtn"
+                        >
+                            Réinitialiser
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn-primary"
+                            id="createAdminBtn"
+                        >
+                            Créer le compte
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- LISTE -->
+            <section class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Administrateurs enregistrés</h2>
+                        <p>
+                            Consultez les comptes associés aux établissements.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="table-toolbar">
+
+                    <input
+                        type="search"
+                        id="adminSearch"
+                        placeholder="Rechercher un administrateur..."
+                    >
+
+                    <select id="schoolFilter">
+                        <option value="">Tous les établissements</option>
+                    </select>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>Adresse e-mail</th>
+                                <th>Établissement</th>
+                                <th>Rôle</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminsTableBody">
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    Chargement des administrateurs...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="emptyAdmins" class="empty-message" hidden>
+                    Aucun administrateur trouvé.
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- NOTIFICATIONS -->
+<div id="toastContainer" class="toast-container"></div>
+
+<script type="module">
+    import('./js/pages/users-page.js')
+        .then(() => {
+            console.log('Module administrateurs chargé.');
+        })
+        .catch(error => {
+            const message = document.createElement('div');
+
+            message.style.cssText =
+                'background:#b42318;color:white;padding:20px;' +
+                'margin:15px;border-radius:10px;font-size:15px;';
+
+            message.textContent =
+                'ERREUR JAVASCRIPT : ' + error.message;
+
+            document.body.prepend(message);
+
+            console.error(error);
+        });
+</script>
+
+</body>
+</html>

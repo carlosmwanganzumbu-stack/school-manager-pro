@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152E">
+    <title>Synchronisation | SCHOOL MANAGER PRO</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .sync-page {
+            max-width: 1000px;
+            margin: auto;
+            padding: 22px;
+        }
+
+        .sync-header {
+            margin-bottom: 25px;
+        }
+
+        .sync-header h1 {
+            color: #07152E;
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .sync-header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .sync-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .sync-card {
+            background: white;
+            border: 1px solid #e5eaf1;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 5px 18px rgba(7,21,46,.05);
+        }
+
+        .sync-card h2 {
+            color: #07152E;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .sync-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            background: #f4f7fb;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .sync-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #98a2b3;
+            flex-shrink: 0;
+        }
+
+        .sync-indicator.online {
+            background: #16a34a;
+        }
+
+        .sync-indicator.offline {
+            background: #dc2626;
+        }
+
+        .sync-status strong {
+            display: block;
+            color: #07152E;
+            font-size: 14px;
+        }
+
+        .sync-status small {
+            display: block;
+            color: #718096;
+            margin-top: 4px;
+        }
+
+        .sync-button {
+            width: 100%;
+            min-height: 46px;
+            border: none;
+            border-radius: 9px;
+            background: #0878F9;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .sync-button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .sync-info {
+            background: #f3f7fd;
+            border-left: 4px solid #0878F9;
+            padding: 14px;
+            border-radius: 8px;
+            color: #475467;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .sync-message {
+            margin-top: 18px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f4f7fb;
+            color: #475467;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 700px) {
+            .sync-page {
+                padding: 15px;
+            }
+
+            .sync-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sync-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="app"></div>
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <main class="page-content sync-page">
+
+        <header class="sync-header">
+            <h1>Synchronisation</h1>
+            <p>Suivez la connexion et l'état des données de votre établissement.</p>
+        </header>
+
+        <div class="sync-grid">
+
+            <section class="sync-card">
+                <h2>🌐 Connexion Internet</h2>
+
+                <div class="sync-status">
+                    <span id="internetIndicator" class="sync-indicator"></span>
+                    <div>
+                        <strong id="internetStatus">Vérification...</strong>
+                        <small>État de votre connexion Internet</small>
+                    </div>
+                </div>
+
+                <div class="sync-status">
+                    <span id="serverIndicator" class="sync-indicator"></span>
+                    <div>
+                        <strong id="serverStatus">Vérification...</strong>
+                        <small>Connexion au serveur Supabase</small>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sync-card">
+                <h2>🔄 Synchronisation</h2>
+
+                <div class="sync-info">
+                    La synchronisation automatique des opérations
+                    hors ligne sera activée progressivement.
+                </div>
+
+                <button
+                    type="button"
+                    id="syncNowButton"
+                    class="sync-button"
+                >
+                    Vérifier la connexion
+                </button>
+            </section>
+
+            <section class="sync-card">
+                <h2>📦 Opérations en attente</h2>
+
+                <div class="sync-status">
+                    <div>
+                        <strong id="pendingCount">0 opération</strong>
+                        <small>Opérations locales en attente de synchronisation</small>
+                    </div>
+                </div>
+
+                <div class="sync-info">
+                    Le stockage local des paiements et leur synchronisation
+                    sécurisée seront ajoutés après vérification de la base.
+                </div>
+            </section>
+
+            <section class="sync-card">
+                <h2>🏫 Établissement connecté</h2>
+
+                <div class="sync-status">
+                    <div>
+                        <strong id="schoolName">Chargement...</strong>
+                        <small id="schoolCode">Code : ...</small>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div id="syncMessage" class="sync-message">
+            Initialisation du centre de synchronisation...
+        </div>
+
+    </main>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script type="module" src="js/pages/sync-page.js"></script>
+
+</body>
+</html>

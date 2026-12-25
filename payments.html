@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152E">
+
+    <title>Paiements - SCHOOL MANAGER PRO</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages/payments.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside id="sidebar" class="sidebar"></aside>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuBtn" class="menu-button" type="button">
+                ☰
+            </button>
+
+            <div>
+                <h2>Paiements et encaissements</h2>
+                <p>Enregistrement et suivi des paiements des élèves</p>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <!-- STATISTIQUES -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span>Élèves recherchés</span>
+                        <h3 id="studentsCount">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span>Paiements du jour</span>
+                        <h3 id="todayPayments">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span>Total encaissé aujourd'hui</span>
+                        <h3 id="todayAmount">0</h3>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RECHERCHE ELEVE -->
+
+            <div class="content-card">
+
+                <div class="section-header">
+                    <div>
+                        <h3>Rechercher un élève</h3>
+                        <p>Rechercher par nom ou matricule</p>
+                    </div>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="studentSearch">
+                            Nom ou matricule de l'élève
+                        </label>
+
+                        <input
+                            type="search"
+                            id="studentSearch"
+                            placeholder="Ex : Jean ou MAT-0001"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="form-group form-action">
+                        <label>&nbsp;</label>
+
+                        <button
+                            type="button"
+                            id="searchStudentBtn"
+                            class="btn btn-primary"
+                        >
+                            Rechercher
+                        </button>
+                    </div>
+
+                </div>
+
+                <div id="studentSearchResults"></div>
+
+            </div>
+
+            <!-- ELEVE SELECTIONNE -->
+
+            <div id="selectedStudentCard" class="content-card" hidden>
+
+                <div class="section-header">
+                    <div>
+                        <h3>Élève sélectionné</h3>
+                        <p>Informations de l'élève</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="changeStudentBtn"
+                        class="btn btn-secondary"
+                    >
+                        Changer d'élève
+                    </button>
+                </div>
+
+                <div class="student-details-grid">
+
+                    <div>
+                        <span>Nom complet</span>
+                        <strong id="selectedStudentName">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Matricule</span>
+                        <strong id="selectedStudentMatricule">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Classe</span>
+                        <strong id="selectedStudentClass">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Année scolaire</span>
+                        <strong id="selectedStudentYear">—</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SITUATION FINANCIERE -->
+
+            <div id="financialSituation" hidden>
+
+                <div class="section-header">
+                    <div>
+                        <h3>Situation financière</h3>
+                        <p>Résumé des frais de l'élève</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <span>Total des frais</span>
+                            <h3 id="totalDue">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <span>Total déjà payé</span>
+                            <h3 id="totalPaid">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <span>Solde restant</span>
+                            <h3 id="remainingBalance">0</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- FRAIS DE L'ELEVE -->
+
+                <div class="content-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h3>Frais scolaires de l'élève</h3>
+                            <p>Obligations et soldes à payer</p>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Catégorie</th>
+                                    <th>Montant dû</th>
+                                    <th>Montant payé</th>
+                                    <th>Solde</th>
+                                    <th>Devise</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="obligationsTableBody">
+                                <tr>
+                                    <td colspan="6">
+                                        Sélectionnez un élève pour afficher ses frais.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- FORMULAIRE PAIEMENT -->
+
+                <div id="paymentFormCard" class="content-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h3>Enregistrer un paiement</h3>
+                            <p>Enregistrer un versement effectué par l'élève</p>
+                        </div>
+                    </div>
+
+                    <form id="paymentForm">
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="paymentObligation">
+                                    Frais à payer
+                                </label>
+
+                                <select id="paymentObligation" required>
+                                    <option value="">
+                                        Choisir une catégorie de frais
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="paymentAmount">
+                                    Montant remis par le parent
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="paymentAmount"
+                                    min="0.01"
+                                    step="0.01"
+                                    placeholder="Ex : 10000"
+                                    required
+                                >
+                            </div>
+
+                        </div>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="paymentCurrency">
+                                    Devise du paiement
+                                </label>
+
+                                <select id="paymentCurrency" required>
+                                    <option value="CDF">Franc congolais (CDF)</option>
+                                    <option value="USD">Dollar américain (USD)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="paymentMethod">
+                                    Mode de paiement
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="paymentMethod"
+                                    value="Espèces"
+                                    readonly
+                                >
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="paymentNotes">
+                                Observation (facultatif)
+                            </label>
+
+                            <textarea
+                                id="paymentNotes"
+                                rows="3"
+                                placeholder="Ajouter une précision sur ce paiement..."
+                            ></textarea>
+                        </div>
+
+                        <!-- APERCU DU PAIEMENT -->
+
+                        <div id="paymentPreview" class="payment-preview" hidden>
+
+                            <h4>Résumé du paiement</h4>
+
+                            <div>
+                                <span>Montant remis :</span>
+                                <strong id="previewAmount">0</strong>
+                            </div>
+
+                            <div>
+                                <span>Montant affecté :</span>
+                                <strong id="paymentNetAmount">0</strong>
+                            </div>
+
+                            <div>
+                                <span>Monnaie à rendre :</span>
+                                <strong id="paymentChange">0</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button
+                                type="reset"
+                                id="resetPaymentBtn"
+                                class="btn btn-secondary"
+                            >
+                                Réinitialiser
+                            </button>
+
+                            <button
+                                type="submit"
+                                id="savePaymentBtn"
+                                class="btn btn-primary"
+                            >
+                                Enregistrer le paiement
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- HISTORIQUE -->
+
+                <div class="content-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h3>Historique des paiements</h3>
+                            <p>Liste des versements déjà enregistrés</p>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Référence</th>
+                                    <th>Date</th>
+                                    <th>Montant remis</th>
+                                    <th>Monnaie rendue</th>
+                                    <th>Devise</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="paymentsTableBody">
+                                <tr>
+                                    <td colspan="6">
+                                        Aucun paiement affiché.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div id="toastContainer"></div>
+
+<script type="module" src="js/pages/payments-page.js"></script>
+
+</body>
+</html>

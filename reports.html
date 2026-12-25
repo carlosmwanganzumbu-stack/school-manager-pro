@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152E">
+
+    <title>Rapports financiers | SCHOOL MANAGER PRO</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages/reports.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <button
+                type="button"
+                class="menu-button"
+                id="menuBtn"
+                aria-label="Ouvrir le menu"
+            >
+                ☰
+            </button>
+
+            <strong>SCHOOL MANAGER PRO</strong>
+        </div>
+
+        <header class="page-header">
+            <div>
+                <h1>Rapports financiers</h1>
+                <p>Suivi des recettes et des opérations financières de l'établissement.</p>
+            </div>
+
+            <button type="button" id="refreshReportsBtn" class="btn btn-primary">
+                Actualiser
+            </button>
+        </header>
+
+        <section class="report-filters">
+
+            <div class="filter-group">
+                <label for="reportPeriod">Période</label>
+                <select id="reportPeriod">
+                    <option value="today">Aujourd'hui</option>
+                    <option value="week">Cette semaine</option>
+                    <option value="month" selected>Ce mois</option>
+                    <option value="year">Cette année</option>
+                    <option value="custom">Personnalisée</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="reportStartDate">Du</label>
+                <input type="date" id="reportStartDate">
+            </div>
+
+            <div class="filter-group">
+                <label for="reportEndDate">Au</label>
+                <input type="date" id="reportEndDate">
+            </div>
+
+            <div class="filter-group">
+                <label for="reportCurrency">Devise</label>
+                <select id="reportCurrency">
+                    <option value="ALL">Toutes les devises</option>
+                    <option value="CDF">Franc congolais (CDF)</option>
+                    <option value="USD">Dollar américain (USD)</option>
+                </select>
+            </div>
+
+            <button type="button" id="applyFiltersBtn" class="btn btn-primary">
+                Appliquer
+            </button>
+
+        </section>
+
+        <section class="report-statistics">
+
+            <article class="report-card">
+                <span>Nombre de paiements</span>
+                <strong id="totalPayments">0</strong>
+                <small>Transactions enregistrées</small>
+            </article>
+
+            <article class="report-card">
+                <span>Recettes en CDF</span>
+                <strong id="totalCDF">0 CDF</strong>
+                <small>Total encaissé en francs</small>
+            </article>
+
+            <article class="report-card">
+                <span>Recettes en USD</span>
+                <strong id="totalUSD">0 USD</strong>
+                <small>Total encaissé en dollars</small>
+            </article>
+
+            <article class="report-card">
+                <span>Sessions de caisse</span>
+                <strong id="totalSessions">0</strong>
+                <small>Sessions sur la période</small>
+            </article>
+
+        </section>
+
+        <section class="report-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Répartition des encaissements</h2>
+                    <p>Montants collectés selon les catégories de frais.</p>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Catégorie</th>
+                            <th>Nombre de paiements</th>
+                            <th>Total CDF</th>
+                            <th>Total USD</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="categoryReportBody">
+                        <tr>
+                            <td colspan="4">Chargement des données...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="report-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Historique des paiements</h2>
+                    <p>Liste des transactions de la période sélectionnée.</p>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Référence</th>
+                            <th>Date</th>
+                            <th>Caissier</th>
+                            <th>Élève</th>
+                            <th>Montant</th>
+                            <th>Devise</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="paymentsReportBody">
+                        <tr>
+                            <td colspan="7">Chargement des données...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="report-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Situation des caisses</h2>
+                    <p>Ouvertures, clôtures et écarts constatés.</p>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Caissier</th>
+                            <th>Ouverture</th>
+                            <th>Clôture</th>
+                            <th>Écart CDF</th>
+                            <th>Écart USD</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="cashReportBody">
+                        <tr>
+                            <td colspan="6">Chargement des données...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <div id="reportMessage" class="report-message" hidden></div>
+
+    </main>
+
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div id="toastContainer"></div>
+
+<script type="module" src="js/pages/reports-page.js"></script>
+
+</body>
+</html>

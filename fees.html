@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152E">
+
+    <title>Gestion des frais | SCHOOL MANAGER PRO</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/pages/fees.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <aside id="sidebar" class="sidebar"></aside>
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+        <main class="main-content">
+
+            <header class="page-header">
+                <div class="header-left">
+                    <button
+                        type="button"
+                        id="menuBtn"
+                        class="menu-button"
+                        aria-label="Ouvrir le menu">
+                        ☰
+                    </button>
+
+                    <div>
+                        <h1>Gestion des frais</h1>
+                        <p>Configuration des tarifs scolaires</p>
+                    </div>
+                </div>
+            </header>
+
+            <section class="page-content">
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-info">
+                            <span class="stat-label">Nombre de tarifs</span>
+                            <h2 id="totalTariffs">0</h2>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-info">
+                            <span class="stat-label">Tarifs actifs</span>
+                            <h2 id="activeTariffs">0</h2>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-info">
+                            <span class="stat-label">Catégories actives</span>
+                            <h2 id="totalCategories">0</h2>
+                        </div>
+                    </article>
+
+                </div>
+
+                <section class="content-card" id="tariffFormCard">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Créer un tarif</h2>
+                            <p>Définir les frais à payer par les élèves.</p>
+                        </div>
+                    </div>
+
+                    <form id="tariffForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="tariffSchoolYear">
+                                    Année scolaire *
+                                </label>
+                                <select id="tariffSchoolYear" required>
+                                    <option value="">Chargement...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tariffClass">Classe *</label>
+                                <select id="tariffClass" required>
+                                    <option value="">Chargement...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tariffCategory">
+                                    Catégorie de frais *
+                                </label>
+                                <select id="tariffCategory" required>
+                                    <option value="">Chargement...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tariffAmount">Montant *</label>
+                                <input
+                                    type="number"
+                                    id="tariffAmount"
+                                    min="0.01"
+                                    step="0.01"
+                                    placeholder="Ex : 50000"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tariffCurrency">Devise *</label>
+                                <select id="tariffCurrency" required>
+                                    <option value="CDF">Franc congolais (CDF)</option>
+                                    <option value="USD">Dollar américain (USD)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tariffBillingMode">
+                                    Mode de facturation *
+                                </label>
+                                <select id="tariffBillingMode" required>
+                                    <option value="global">Global</option>
+                                    <option value="scheduled">Échelonné</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tariffLatePolicy">
+                                    Politique de retard
+                                </label>
+                                <select id="tariffLatePolicy">
+                                    <option value="none">Aucune pénalité</option>
+                                    <option value="fixed">Pénalité fixe</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tariffPenalty">
+                                    Montant de la pénalité
+                                </label>
+                                <input
+                                    type="number"
+                                    id="tariffPenalty"
+                                    min="0"
+                                    step="0.01"
+                                    value="0"
+                                    placeholder="0">
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+                            <button
+                                type="submit"
+                                id="saveTariffBtn"
+                                class="btn btn-primary">
+                                Enregistrer le tarif
+                            </button>
+
+                            <button
+                                type="reset"
+                                id="resetTariffBtn"
+                                class="btn btn-secondary">
+                                Réinitialiser
+                            </button>
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <section class="content-card">
+
+                    <div class="section-header">
+                        <div>
+                            <h2>Tarifs enregistrés</h2>
+                            <p>Consulter et gérer les tarifs de l'école.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-toolbar">
+
+                        <input
+                            type="search"
+                            id="tariffSearch"
+                            placeholder="Rechercher un tarif...">
+
+                        <select id="tariffStatusFilter">
+                            <option value="all">Tous les tarifs</option>
+                            <option value="active">Tarifs actifs</option>
+                            <option value="inactive">Tarifs inactifs</option>
+                        </select>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Catégorie</th>
+                                    <th>Classe</th>
+                                    <th>Année scolaire</th>
+                                    <th>Montant</th>
+                                    <th>Devise</th>
+                                    <th>Statut</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tariffsTableBody">
+                                <tr>
+                                    <td colspan="7">
+                                        Chargement des tarifs...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script type="module" src="js/pages/fees-page.js"></script>
+
+</body>
+</html>
