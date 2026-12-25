@@ -1,0 +1,389 @@
+
+/* =========================================
+   SCHOOL MANAGER PRO
+   TABLEAU DE BORD SCOLAIRE
+========================================= */
+
+:root {
+    --school-navy: #07152E;
+    --school-blue: #0878F9;
+    --school-gold: #D4AF37;
+    --school-background: #F3F6FC;
+    --school-text: #18263D;
+    --school-muted: #718096;
+    --school-border: #E5EAF2;
+}
+
+/* PAGE */
+
+body {
+    background: var(--school-background);
+}
+
+.main-content {
+    min-width: 0;
+}
+
+.page-content {
+    padding: 30px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* BARRE SUPÉRIEURE */
+
+.topbar {
+    min-height: 70px;
+    padding: 12px 25px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--school-border);
+}
+
+.topbar strong {
+    color: var(--school-navy);
+    font-size: 17px;
+    letter-spacing: .5px;
+}
+
+.menu-button {
+    border: none;
+    background: #EAF2FF;
+    color: var(--school-blue);
+    border-radius: 9px;
+    padding: 10px 14px;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+/* BIENVENUE */
+
+.school-welcome {
+    background: linear-gradient(
+        120deg,
+        #07152E,
+        #10366B
+    );
+    padding: 30px;
+    border-radius: 18px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.school-welcome::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border: 25px solid rgba(255,255,255,.06);
+    border-radius: 50%;
+    right: -45px;
+    top: -75px;
+}
+
+.school-welcome h1 {
+    color: white;
+    font-size: clamp(23px, 4vw, 32px);
+    margin: 0 0 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.school-welcome p {
+    color: #D9E7FA;
+    font-size: 14px;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+}
+
+/* CARTES STATISTIQUES */
+
+.school-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.school-stat {
+    background: white;
+    border: 1px solid var(--school-border);
+    border-radius: 15px;
+    padding: 23px;
+    box-shadow: 0 4px 15px rgba(7,21,46,.04);
+    min-width: 0;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.school-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(7,21,46,.08);
+}
+
+.school-stat span {
+    color: var(--school-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.school-stat strong {
+    display: block;
+    color: var(--school-navy);
+    font-size: 21px;
+    margin-top: 13px;
+    overflow-wrap: anywhere;
+}
+
+#accountStatus {
+    color: #16834A;
+}
+
+/* SECTION ACCÈS RAPIDES */
+
+.school-info {
+    background: white;
+    border: 1px solid var(--school-border);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(7,21,46,.04);
+}
+
+.school-info h2 {
+    color: var(--school-navy);
+    font-size: 20px;
+    margin: 0 0 22px;
+}
+
+.school-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.school-shortcut {
+    min-height: 115px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 19px;
+    border: 1px solid var(--school-border);
+    border-radius: 13px;
+    text-decoration: none;
+    color: var(--school-navy);
+    background: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.school-shortcut:hover {
+    border-color: var(--school-blue);
+    background: #F2F7FF;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(8,120,249,.09);
+}
+
+.school-shortcut span {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+/* MESSAGE */
+
+.school-message {
+    color: #B42318;
+    font-size: 14px;
+    margin-top: 18px;
+}
+
+/* MENU LATÉRAL */
+
+.sidebar {
+    background: var(--school-navy);
+    color: white;
+}
+
+.sidebar .brand {
+    padding: 23px 20px;
+}
+
+.sidebar .brand-logo {
+    background: var(--school-blue);
+    color: white;
+    border-radius: 10px;
+}
+
+.sidebar .brand strong {
+    color: white;
+}
+
+.sidebar .brand small {
+    color: #AFC4E2;
+}
+
+.sidebar-label {
+    color: #8DA8CE;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 18px 20px 10px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0 12px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #D6E1F1;
+    text-decoration: none;
+    padding: 12px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+    background: rgba(8,120,249,.25);
+}
+
+.nav-link.active {
+    border-left: 3px solid var(--school-gold);
+}
+
+.sidebar-bottom {
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding: 17px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    min-width: 0;
+}
+
+.avatar {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--school-blue);
+    color: white;
+    font-weight: 700;
+}
+
+.profile-text {
+    min-width: 0;
+}
+
+.profile-text strong,
+.profile-text small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.profile-text strong {
+    color: white;
+    font-size: 12px;
+}
+
+.profile-text small {
+    color: #AFC4E2;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 8px;
+    background: rgba(255,255,255,.07);
+    color: white;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: #B42318;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .school-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .school-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .page-content {
+        padding: 17px;
+    }
+
+    .school-welcome {
+        padding: 23px 19px;
+        border-radius: 14px;
+    }
+
+    .school-stat-grid {
+        gap: 12px;
+        margin: 17px 0;
+    }
+
+    .school-stat {
+        padding: 16px;
+    }
+
+    .school-stat strong {
+        font-size: 18px;
+    }
+
+    .school-info {
+        padding: 19px;
+    }
+
+    .school-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .school-shortcut {
+        min-height: 105px;
+        padding: 14px;
+        font-size: 12px;
+    }
+
+    .topbar {
+        padding: 12px 16px;
+    }
+}
+
+@media (max-width: 380px) {
+    .school-shortcuts {
+        grid-template-columns: 1fr;
+    }
+
+    .school-stat {
+        padding: 13px;
+    }
+}

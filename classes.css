@@ -1,0 +1,361 @@
+
+/* =========================================
+   SCHOOL MANAGER PRO
+   GESTION DES CLASSES
+========================================= */
+
+.classes-content {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* STATISTIQUES */
+
+.classes-statistics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.classes-statistics .stat-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 4px 15px rgba(7, 21, 46, 0.05);
+}
+
+.classes-statistics .stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: rgba(8, 120, 249, 0.10);
+    font-size: 25px;
+}
+
+.classes-statistics .stat-card p {
+    margin: 0 0 7px;
+    color: #718096;
+    font-size: 14px;
+}
+
+.classes-statistics .stat-card h2 {
+    margin: 0;
+    color: #07152E;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+/* CARTES */
+
+.classes-content .content-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 18px rgba(7, 21, 46, 0.04);
+}
+
+.classes-content .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.classes-content .section-heading h2 {
+    margin: 0 0 7px;
+    color: #07152E;
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.classes-content .section-heading p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* FORMULAIRE */
+
+.classes-content .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.classes-content .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.classes-content .form-group label {
+    color: #26364d;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.classes-content .form-group input,
+.classes-content .form-group select {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 13px;
+    border: 1px solid #dce2ea;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: #07152E;
+    font-family: inherit;
+    font-size: 16px;
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+
+.classes-content .form-group input:focus,
+.classes-content .form-group select:focus {
+    border-color: #0878F9;
+    box-shadow: 0 0 0 3px rgba(8, 120, 249, 0.10);
+}
+
+.classes-content .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.classes-content .btn-primary,
+.classes-content .btn-secondary {
+    min-height: 46px;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.classes-content .btn-primary {
+    border: 1px solid #0878F9;
+    background: #0878F9;
+    color: #fff;
+}
+
+.classes-content .btn-primary:hover {
+    background: #0564d2;
+}
+
+.classes-content .btn-secondary {
+    border: 1px solid #dce2ea;
+    background: #edf1f6;
+    color: #26364d;
+}
+
+/* RECHERCHE ET FILTRES */
+
+.classes-toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.classes-toolbar input,
+.classes-toolbar select {
+    min-height: 46px;
+    padding: 10px 13px;
+    border: 1px solid #dce2ea;
+    border-radius: 9px;
+    background: #fff;
+    color: #07152E;
+    font-family: inherit;
+    font-size: 14px;
+    pointer-events: auto;
+}
+
+.classes-toolbar input {
+    flex: 1;
+    min-width: 0;
+}
+
+.classes-toolbar select {
+    min-width: 180px;
+}
+
+/* TABLEAU */
+
+.classes-content .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.classes-content .data-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+.classes-content .data-table thead {
+    background: #f4f7fb;
+}
+
+.classes-content .data-table th {
+    padding: 15px 13px;
+    color: #526176;
+    font-size: 12px;
+    font-weight: 750;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.classes-content .data-table td {
+    padding: 15px 13px;
+    border-bottom: 1px solid #edf0f4;
+    color: #34445a;
+    font-size: 13px;
+}
+
+.classes-content .data-table tbody tr:hover {
+    background: #f8faff;
+}
+
+/* STATUTS */
+
+.classes-content .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.classes-content .status-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.classes-content .status-inactive {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* ACTIONS */
+
+.classes-content .class-action {
+    border: none;
+    border-radius: 7px;
+    padding: 8px 12px;
+    margin: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.classes-content .class-action.deactivate {
+    background: #fff0db;
+    color: #995500;
+}
+
+.classes-content .class-action.activate {
+    background: #e0efff;
+    color: #075bb8;
+}
+
+/* NOTIFICATIONS */
+
+.classes-content .toast-container {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.classes-content .toast {
+    max-width: 350px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: #0878F9;
+    color: #fff;
+    font-size: 13px;
+}
+
+.classes-content .toast.error {
+    background: #b42318;
+}
+
+.classes-content .toast.success {
+    background: #16803c;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .classes-content .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .classes-content {
+        padding: 14px;
+    }
+
+    .classes-statistics {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .classes-content .content-card {
+        padding: 17px;
+        border-radius: 12px;
+    }
+
+    .classes-content .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .classes-content .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .classes-content .form-actions button {
+        width: 100%;
+    }
+
+    .classes-toolbar {
+        flex-direction: column;
+    }
+
+    .classes-toolbar input,
+    .classes-toolbar select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .classes-content .section-heading h2 {
+        font-size: 17px;
+    }
+}

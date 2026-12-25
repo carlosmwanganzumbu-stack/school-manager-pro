@@ -1,0 +1,144 @@
+
+/* =========================================
+   SCHOOL MANAGER PRO
+   UTILISATEURS DE L'ECOLE
+========================================= */
+
+.users-toolbar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.users-toolbar input,
+.users-toolbar select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--border, #dbe1ea);
+    border-radius: 9px;
+    background: var(--surface, #fff);
+    color: var(--text-primary, #07152e);
+    font: inherit;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-primary, #07152e);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 12px;
+    border: 1px solid var(--border, #dbe1ea);
+    border-radius: 9px;
+    background: var(--surface, #fff);
+    color: var(--text-primary, #07152e);
+    font: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.users-toolbar input:focus,
+.users-toolbar select:focus {
+    outline: none;
+    border-color: #0878f9;
+    box-shadow: 0 0 0 3px rgba(8, 120, 249, 0.12);
+}
+
+.btn {
+    min-height: 44px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 4px 5px 4px 0;
+}
+
+.btn-primary {
+    background: #0878f9;
+    color: #fff;
+}
+
+.btn-secondary {
+    background: #e8edf5;
+    color: #07152e;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-container table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+}
+
+.table-container th,
+.table-container td {
+    padding: 13px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+    text-align: left;
+}
+
+.table-container th {
+    background: var(--background, #f8fafc);
+    font-size: 13px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-suspended {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+@media (max-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .users-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
