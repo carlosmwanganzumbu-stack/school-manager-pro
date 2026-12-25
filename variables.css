@@ -1,0 +1,36 @@
+
+:root {
+    /* IDENTITÉ VISUELLE */
+    --primary: #0878F9;
+    --primary-dark: #0564D2;
+    --navy: #07152E;
+    --navy-light: #10264A;
+    --gold: #D4AF37;
+
+    /* COULEURS */
+    --background: #F4F7FB;
+    --surface: #FFFFFF;
+    --text: #1E293B;
+    --text-muted: #718096;
+    --border: #E5EAF1;
+
+    /* ÉTATS */
+    --success: #16A36A;
+    --success-bg: #DCFCE7;
+    --warning: #D97706;
+    --warning-bg: #FEF3C7;
+    --danger: #DC3545;
+    --danger-bg: #FEE2E2;
+
+    /* DIMENSIONS */
+    --sidebar-width: 260px;
+    --topbar-height: 80px;
+    --radius: 12px;
+
+    /* OMBRES */
+    --shadow-sm: 0 2px 8px rgba(7, 21, 46, 0.05);
+    --shadow-md: 0 5px 20px rgba(7, 21, 46, 0.08);
+
+    /* POLICE */
+    --font-family: Arial, Helvetica, sans-serif;
+}

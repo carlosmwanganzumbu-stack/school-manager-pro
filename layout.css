@@ -1,0 +1,270 @@
+
+/* =========================================
+   SCHOOL MANAGER PRO - LAYOUT GLOBAL
+========================================= */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    width: var(--sidebar-width, 270px);
+    height: 100vh;
+    background: #07152E;
+    color: #fff;
+    overflow-y: auto;
+    transition: transform .3s ease;
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+/* BRAND */
+
+.sidebar .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 85px;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.brand-logo {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #0878F9;
+    color: white;
+    font-weight: 900;
+}
+
+.sidebar .brand strong,
+.sidebar .brand small {
+    display: block;
+}
+
+.sidebar .brand strong {
+    color: white;
+    font-size: 14px;
+}
+
+.sidebar .brand small {
+    margin-top: 4px;
+    color: #A9B8D0;
+    font-size: 10px;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    flex: 1;
+    padding: 15px 12px;
+}
+
+.sidebar-label {
+    padding: 18px 20px 10px;
+    color: #8294B2;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 45px;
+    margin-bottom: 5px;
+    padding: 0 13px;
+    border-radius: 9px;
+    color: #C2CEE0;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nav-link span {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,.08);
+    color: white;
+}
+
+.nav-link.active {
+    background: rgba(8,120,249,.25);
+    color: white;
+    border-left: 3px solid #D4AF37;
+}
+
+/* PROFILE */
+
+.sidebar-bottom {
+    padding: 17px;
+    border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #0878F9;
+    color: white;
+    font-weight: 700;
+}
+
+.profile-text {
+    min-width: 0;
+}
+
+.profile-text strong,
+.profile-text small {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.profile-text strong {
+    color: white;
+    font-size: 12px;
+}
+
+.profile-text small {
+    color: #A9B8D0;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.logout-button {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 8px;
+    background: rgba(255,255,255,.05);
+    color: white;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: #B42318;
+}
+
+/* CONTENU */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: var(--sidebar-width, 270px);
+}
+
+/* TOPBAR */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+    min-height: 70px;
+    padding: 12px 25px;
+    background: #fff;
+    border-bottom: 1px solid #E5EAF2;
+}
+
+.topbar strong {
+    color: #07152E;
+    font-size: 17px;
+}
+
+/* BOUTON MOBILE */
+
+.menu-button {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #E5EAF2;
+    border-radius: 9px;
+    background: #EAF2FF;
+    color: #0878F9;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* OVERLAY */
+
+.sidebar-overlay {
+    display: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .menu-button {
+        display: inline-flex;
+        flex-shrink: 0;
+    }
+
+    .sidebar-overlay.visible {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: rgba(0,0,0,.5);
+    }
+}
+
+@media (max-width: 500px) {
+    .topbar {
+        padding: 12px 16px;
+    }
+
+    .topbar strong {
+        font-size: 15px;
+    }
+}

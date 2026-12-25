@@ -1,0 +1,389 @@
+
+/* =========================================
+   SCHOOL MANAGER PRO
+   COMPOSANTS GENERAUX
+========================================= */
+
+/* CARTES */
+
+.content-card,
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.content-card {
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    padding: 23px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-card span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.stat-card strong {
+    display: block;
+    color: var(--navy);
+    font-size: 30px;
+    font-weight: 800;
+}
+
+/* TITRES DE SECTION */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.section-heading h2 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* FORMULAIRES */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--text);
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(8,120,249,0.10);
+    outline: none;
+}
+
+/* BARRE D'INFORMATION */
+
+.form-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    margin-top: 22px;
+    border-radius: 9px;
+    background: #EFF6FF;
+    color: #315B91;
+}
+
+.form-info span {
+    font-size: 18px;
+}
+
+.form-info p {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* BOUTONS */
+
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 0 19px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    background: #F4F7FB;
+}
+
+.btn-danger {
+    background: var(--danger);
+    border: 1px solid var(--danger);
+    color: #FFFFFF;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+/* TABLEAUX */
+
+.table-toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.table-toolbar input,
+.table-toolbar select {
+    min-height: 42px;
+    padding: 0 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #FFFFFF;
+    font-size: 13px;
+}
+
+.table-toolbar input {
+    flex: 1;
+    min-width: 0;
+}
+
+.table-toolbar select {
+    min-width: 190px;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    padding: 14px;
+    background: #F4F7FB;
+    color: #64748B;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.data-table td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #EDF0F5;
+    color: #344258;
+    font-size: 13px;
+}
+
+.data-table tbody tr:hover {
+    background: #F8FAFD;
+}
+
+.empty-state,
+.empty-message {
+    padding: 28px !important;
+    text-align: center;
+    color: #94A3B8 !important;
+}
+
+/* BADGES */
+
+.admin-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #EAF2FF;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-active {
+    background: var(--success-bg);
+    color: #087443;
+}
+
+.status-suspended {
+    background: var(--warning-bg);
+    color: #B45309;
+}
+
+/* NOTIFICATIONS */
+
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: calc(100% - 40px);
+}
+
+.toast {
+    padding: 14px 18px;
+    border-radius: 9px;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 13px;
+    box-shadow: var(--shadow-md);
+}
+
+/* INTRODUCTION */
+
+.page-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.page-intro h2 {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.page-intro p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+/* =====================================
+   INSCRIPTION SCOLAIRE - ÉLÈVES
+===================================== */
+
+#enrollmentFields,
+#existingEnrollmentPanel {
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--bg-card, #ffffff);
+    border: 1px solid var(--border-color, #dce3ed);
+    border-radius: 12px;
+}
+
+#enrollmentFields h3,
+#existingEnrollmentPanel h3 {
+    margin-bottom: 16px;
+    color: var(--text-primary, #07152E);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#enrollmentFields label,
+#existingEnrollmentPanel label {
+    display: block;
+    margin: 12px 0 7px;
+    color: var(--text-primary, #07152E);
+    font-weight: 600;
+}
+
+#enrollmentFields select,
+#existingEnrollmentPanel select {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    color: #07152E;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#enrollmentFields select:focus,
+#existingEnrollmentPanel select:focus {
+    outline: none;
+    border-color: #0878F9;
+    box-shadow: 0 0 0 3px rgba(8, 120, 249, 0.12);
+}
+
+#enrollmentHelp {
+    margin-top: 10px;
+    color: #64748b;
+    font-size: 13px;
+}
+.brand-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}

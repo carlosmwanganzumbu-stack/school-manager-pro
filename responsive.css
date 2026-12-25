@@ -1,0 +1,81 @@
+
+/* =========================================
+   SCHOOL MANAGER PRO - RESPONSIVE GLOBAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: hidden;
+}
+
+img,
+table {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+/* TABLETTES */
+
+@media (max-width: 900px) {
+    .main-content {
+        width: 100%;
+    }
+
+    .page-content {
+        width: 100%;
+        padding: 22px;
+    }
+}
+
+/* TÉLÉPHONES */
+
+@media (max-width: 600px) {
+    .page-content {
+        padding: 16px;
+    }
+
+    .school-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .school-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .school-stat {
+        padding: 15px;
+    }
+
+    .school-info {
+        padding: 18px;
+    }
+
+    .school-welcome {
+        padding: 23px 18px;
+    }
+}
+
+@media (max-width: 380px) {
+    .school-stat-grid,
+    .school-shortcuts {
+        grid-template-columns: 1fr;
+    }
+}
